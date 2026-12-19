@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier des Vacances de Noël - 2e année / Niveau A1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (festive headings) & Nunito (friendly readable body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        pine: {
+                            800: '#164234',
+                            900: '#0d2b22',
+                        },
+                        berry: {
+                            500: '#d63031',
+                            600: '#b71c1c',
+                            700: '#8e1515',
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#fbbf24',
+                            500: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(160deg, #0d2b22 0%, #164234 55%, #1d5442 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle falling snow animation */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.75);
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) translateX(25px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Card hover & gift ribbon aesthetics */
+        .gift-card {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.45);
+        }
+
+        .gift-card:active {
+            transform: scale(0.98);
+        }
+
+        /* Decorative ribbon stripe on red cards */
+        .ribbon-bg {
+            background-image:
+                linear-gradient(to right, transparent calc(50% - 10px), rgba(251, 191, 36, 0.22) calc(50% - 10px), rgba(251, 191, 36, 0.22) calc(50% + 10px), transparent calc(50% + 10px)),
+                linear-gradient(to bottom, transparent calc(50% - 10px), rgba(251, 191, 36, 0.22) calc(50% - 10px), rgba(251, 191, 36, 0.22) calc(50% + 10px), transparent calc(50% + 10px));
+        }
+
+        /* Modal animation */
+        .modal-enter {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-gold-300 selection:text-pine-900">
+
+    <!-- Background falling snow -->
+    <div id="snow-container" class="snow-container" aria-hidden="true"></div>
+
+    <!-- Main Wrapper -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- Top Festive Header / Banner -->
+        <header class="text-center mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-gold-300/40 text-gold-300 px-4 py-1.5 rounded-full text-sm font-bold tracking-wide mb-4 shadow-lg">
+                <span>🎄</span>
+                <span>23 Décembre – 6 Janvier</span>
+                <span>✨</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-white drop-shadow-md leading-tight mb-4">
+                Calendrier des Vacances de Noël
+                <span class="block text-gold-300 text-2xl sm:text-3xl mt-1">2e année / Niveau A1 !</span>
+            </h1>
+
+            <div class="max-w-3xl mx-auto bg-white/95 backdrop-blur-sm border-2 border-gold-400 rounded-2xl p-4 sm:p-5 shadow-xl text-pine-900">
+                <p class="text-base sm:text-lg font-bold leading-snug">
+                    Ouvre une case par jour et <span class="text-berry-600">écris tout dans ton cahier !</span>
+                </p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-semibold">
+                    Clique sur un cadeau pour voir la mission du jour (aucune solution n'est affichée).
+                </p>
+            </div>
+        </header>
+
+        <!-- Progress Tracker & Reset Bar -->
+        <section class="max-w-4xl mx-auto mb-8 bg-pine-900/75 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 shadow-lg text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="w-full sm:flex-1">
+                <div class="flex items-center justify-between text-sm sm:text-base font-bold mb-2">
+                    <span class="flex items-center gap-2">
+                        <span>🎁</span>
+                        <span id="progress-text">0 / 15 cases ouvertes</span>
+                    </span>
+                    <span id="progress-percent" class="text-gold-300">0%</span>
+                </div>
+                <div class="w-full bg-white/15 rounded-full h-3.5 overflow-hidden border border-white/10">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-gold-400 via-yellow-300 to-emerald-400 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <button
+                id="reset-btn"
+                type="button"
+                class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-berry-600 text-white border border-white/25 hover:border-berry-500 font-bold text-sm transition-colors cursor-pointer"
+                title="Réinitialiser la progression">
+                <span>🔄</span>
+                <span>Réinitialiser</span>
+            </button>
+        </section>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-bold text-white/90 mb-6">
+            <span class="inline-flex items-center gap-2 bg-berry-600/80 px-3 py-1.5 rounded-full border border-white/20">
+                <span>📝</span> Exercice dans le cahier
+            </span>
+            <span class="inline-flex items-center gap-2 bg-amber-500/90 text-pine-900 px-3 py-1.5 rounded-full border border-gold-300">
+                <span>🎁</span> Zéro devoir !
+            </span>
+            <span class="inline-flex items-center gap-2 bg-emerald-600/80 px-3 py-1.5 rounded-full border border-white/20">
+                <span>✅</span> Case ouverte
+            </span>
+        </div>
+
+        <!-- 15-Day Responsive Advent Grid -->
+        <main>
+            <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+                <!-- Populated dynamically by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center text-white/75 text-xs sm:text-sm mt-12 pb-6">
+            <p class="font-semibold">Bonnes vacances de Noël et bon courage pour la rentrée ! 🎅🇫🇷</p>
+        </footer>
+    </div>
+
+    <!-- Day Mission Modal -->
+    <div id="mission-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-enter relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border-4 border-gold-400 text-slate-800">
+            
+            <!-- Modal Header -->
+            <div id="modal-header" class="relative p-6 sm:p-7 text-white rounded-t-2xl bg-gradient-to-br from-berry-600 to-berry-700">
+                <button
+                    id="modal-close-btn"
+                    type="button"
+                    aria-label="Fermer la fenêtre"
+                    class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center font-bold text-xl transition-colors cursor-pointer">
+                    ✕
+                </button>
+
+                <div class="flex flex-wrap items-center gap-2 mb-2 pr-10">
+                    <span id="modal-date-badge" class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+                        23 Décembre
+                    </span>
+                    <span id="modal-holiday-badge" class="hidden inline-flex items-center gap-1 bg-gold-300 text-pine-900 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide shadow">
+                        Zéro devoir ! 🎁
+                    </span>
+                </div>
+
+                <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold leading-snug flex items-center gap-2.5">
+                    <span id="modal-icon">🎁</span>
+                    <span id="modal-title-text">Titre de la case</span>
+                </h2>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-7 space-y-5">
+                <!-- Optional Mini-Review / Culture Box -->
+                <div id="modal-rappel-box" class="hidden rounded-2xl p-4 sm:p-5 bg-amber-50 border-2 border-amber-200 text-slate-800">
+                    <h3 id="modal-rappel-heading" class="font-display text-lg font-bold text-amber-800 mb-2 flex items-center gap-2">
+                        <span>💡</span>
+                        <span>Rappel express</span>
+                    </h3>
+                    <div id="modal-rappel-content" class="text-sm sm:text-base leading-relaxed space-y-2"></div>
+                </div>
+
+                <!-- Main Instruction / Cahier Task -->
+                <div id="modal-task-box" class="rounded-2xl p-4 sm:p-5 bg-emerald-50 border-2 border-emerald-200 text-slate-800">
+                    <h3 id="modal-task-heading" class="font-display text-lg font-bold text-pine-800 mb-2 flex items-center gap-2">
+                        <span>📓</span>
+                        <span>Consigne dans le cahier</span>
+                    </h3>
+                    <div id="modal-task-content" class="text-sm sm:text-base leading-relaxed space-y-3"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-200">
+                    <button
+                        id="modal-toggle-done-btn"
+                        type="button"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-base shadow-md transition-all cursor-pointer bg-pine-800 hover:bg-pine-900 text-white">
+                        <span id="toggle-done-icon">✅</span>
+                        <span id="toggle-done-text">Marquer comme terminé</span>
+                    </button>
+
+                    <button
+                        id="modal-secondary-close"
+                        type="button"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer">
+                        Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Reset Modal (replaces native confirm()) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="modal-enter w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border-4 border-berry-500 text-center">
+            <div class="text-4xl mb-3">🔄</div>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">Réinitialiser le calendrier ?</h3>
+            <p class="text-slate-600 text-sm sm:text-base mb-6">
+                Toutes les cases marquées comme terminées seront remises à zéro. Veux-tu continuer ?
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="cancel-reset-btn" type="button" class="px-5 py-2.5 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer">
+                    Annuler
+                </button>
+                <button id="confirm-reset-btn" type="button" class="px-5 py-2.5 rounded-xl font-bold text-white bg-berry-600 hover:bg-berry-700 transition-colors cursor-pointer shadow">
+                    Oui, réinitialiser
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Exact 15-day curriculum data in A1 French (NO solutions anywhere!)
+        const calendarDays = [
+            {
+                id: '23-dec',
+                shortDate: '23 Déc',
+                fullDate: '23 Décembre',
+                icon: '✍️',
+                title: 'Les verbes en -ER',
+                isHoliday: false,
+                rappelHeading: 'Petit rappel : terminaisons au présent',
+                rappelHtml: `
+                    <div class="bg-white rounded-xl p-3.5 border border-amber-200 text-center">
+                        <p class="font-extrabold text-berry-600 mb-1">Verbes en -ER (1er groupe)</p>
+                        <p class="text-sm sm:text-base font-mono font-bold text-slate-700">-e &nbsp;|&nbsp; -es &nbsp;|&nbsp; -e &nbsp;|&nbsp; -ons &nbsp;|&nbsp; -ez &nbsp;|&nbsp; -ent</p>
+                    </div>
+                `,
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 phrases</strong> dans ton cahier avec les verbes :</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        ${['parler', 'manger', 'aimer', 'écouter', 'regarder', 'jouer', 'chanter', 'danser']
+                            .map(v => `<span class="bg-white border border-emerald-300 text-pine-900 font-bold px-3 py-1 rounded-full text-sm shadow-sm">${v}</span>`).join('')}
+                    </div>
+                    <p class="text-sm text-slate-600 italic mt-2">Astuce : utilise différents pronoms (je, tu, il, elle, nous, vous, ils, elles).</p>
+                `
+            },
+            {
+                id: '24-dec',
+                shortDate: '24 Déc',
+                fullDate: '24 Décembre',
+                icon: '⭐',
+                title: 'Les verbes ÊTRE et AVOIR',
+                isHoliday: false,
+                rappelHeading: 'Petit rappel : conjugaison au présent',
+                rappelHtml: `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div class="bg-white rounded-xl p-3 border border-amber-200">
+                            <p class="font-extrabold text-berry-600 mb-1">ÊTRE</p>
+                            <p class="font-semibold text-slate-700 leading-relaxed">je suis • tu es • il/elle est<br>nous sommes • vous êtes • ils/elles sont</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-amber-200">
+                            <p class="font-extrabold text-pine-800 mb-1">AVOIR</p>
+                            <p class="font-semibold text-slate-700 leading-relaxed">j'ai • tu as • il/elle a<br>nous avons • vous avez • ils/elles ont</p>
+                        </div>
+                    </div>
+                `,
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 phrases</strong> dans ton cahier (<strong>4 avec être</strong>, <strong>4 avec avoir</strong>) pour parler de toi et de ta famille.</p>
+                `
+            },
+            {
+                id: '25-dec',
+                shortDate: '25 Déc',
+                fullDate: '25 Décembre',
+                icon: '🎄',
+                title: 'Joyeux Noël !',
+                isHoliday: true,
+                rappelHeading: 'Curiosité de Noël en France',
+                rappelHtml: `
+                    <p class="italic font-semibold text-slate-700">« En France, on met souvent ses chaussures sous le sapin pour recevoir les cadeaux du Père Noël, et on mange la <strong>bûche de Noël</strong> ! »</p>
+                `,
+                taskHeading: 'Zéro devoir ! 🎁',
+                taskHtml: `
+                    <p class="text-lg font-bold text-berry-600 text-center py-2">🎄 Joyeux Noël à toi et à ta famille ! ✨</p>
+                    <p class="text-center text-slate-700 font-semibold">Écoute la chanson <strong>« Vive le vent »</strong>.</p>
+                `
+            },
+            {
+                id: '26-dec',
+                shortDate: '26 Déc',
+                fullDate: '26 Décembre',
+                icon: '🎅',
+                title: 'Bonne fête !',
+                isHoliday: true,
+                rappelHeading: 'Curiosité culturelle',
+                rappelHtml: `
+                    <p class="italic font-semibold text-slate-700">« En France, le 26 décembre n'est pas férié partout, sauf en <strong>Alsace</strong> et en <strong>Moselle</strong> (la Saint-Étienne). »</p>
+                `,
+                taskHeading: 'Zéro devoir ! 🎁',
+                taskHtml: `
+                    <p class="text-center font-bold text-pine-800 py-2">Chante <strong>« Petit Papa Noël »</strong> avec ta famille ! 🎶</p>
+                `
+            },
+            {
+                id: '27-dec',
+                shortDate: '27 Déc',
+                fullDate: '27 Décembre',
+                icon: '🔢',
+                title: "Les nombres jusqu'à 69",
+                isHoliday: false,
+                rappelHeading: 'Petit rappel des dizaines',
+                rappelHtml: `
+                    <div class="flex flex-wrap gap-2 text-sm font-bold">
+                        <span class="bg-white px-3 py-1 rounded-full border border-amber-200">20 : vingt</span>
+                        <span class="bg-white px-3 py-1 rounded-full border border-amber-200">30 : trente</span>
+                        <span class="bg-white px-3 py-1 rounded-full border border-amber-200">40 : quarante</span>
+                        <span class="bg-white px-3 py-1 rounded-full border border-amber-200">50 : cinquante</span>
+                        <span class="bg-white px-3 py-1 rounded-full border border-amber-200">60 : soixante</span>
+                        <span class="bg-white px-3 py-1 rounded-full border border-amber-200">69 : soixante-neuf</span>
+                    </div>
+                `,
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 nombres en toutes lettres</strong> dans ton cahier :</p>
+                    <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 mt-2 text-center">
+                        ${[21, 34, 48, 52, 60, 65, 67, 69]
+                            .map(n => `<span class="bg-white border-2 border-emerald-300 text-pine-900 font-display font-bold text-lg py-2 rounded-xl shadow-sm">${n}</span>`).join('')}
+                    </div>
+                    <p class="mt-3">Puis fais <strong>4 petits calculs</strong> écrits en lettres dans ton cahier (ex. <em>vingt + quinze = ...</em>).</p>
+                `
+            },
+            {
+                id: '28-dec',
+                shortDate: '28 Déc',
+                fullDate: '28 Décembre',
+                icon: '⏰',
+                title: 'Quelle heure est-il ?',
+                isHoliday: false,
+                rappelHeading: 'Petit rappel',
+                rappelHtml: `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-bold">
+                        <div class="bg-white p-2.5 rounded-xl border border-amber-200">• Il est ... heure(s)</div>
+                        <div class="bg-white p-2.5 rounded-xl border border-amber-200">• :15 → et quart</div>
+                        <div class="bg-white p-2.5 rounded-xl border border-amber-200">• :30 → et demie</div>
+                        <div class="bg-white p-2.5 rounded-xl border border-amber-200">• :45 → moins le quart</div>
+                    </div>
+                `,
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 phrases</strong> dans ton cahier pour dire à quelle heure tu fais tes activités pendant les vacances :</p>
+                    <p class="text-sm text-slate-600 italic mt-1">(le réveil, le petit-déjeuner, le déjeuner, les devoirs, les jeux, le dîner, le coucher, etc.)</p>
+                `
+            },
+            {
+                id: '29-dec',
+                shortDate: '29 Déc',
+                fullDate: '29 Décembre',
+                icon: '⚽',
+                title: 'JOUER + sports',
+                isHoliday: false,
+                rappelHeading: 'Petit rappel',
+                rappelHtml: `
+                    <p class="font-bold text-slate-700">On utilise <span class="text-berry-600">jouer au / à la / aux</span> + sports de ballon ou d'équipe.</p>
+                `,
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 phrases</strong> dans ton cahier avec des sports :</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        ${['football', 'tennis', 'basket', 'volley', 'rugby', 'handball', 'badminton', 'ping-pong']
+                            .map(s => `<span class="bg-white border border-emerald-300 text-pine-900 font-bold px-3 py-1 rounded-full text-sm shadow-sm">${s}</span>`).join('')}
+                    </div>
+                `
+            },
+            {
+                id: '30-dec',
+                shortDate: '30 Déc',
+                fullDate: '30 Décembre',
+                icon: '🎿',
+                title: 'FAIRE + sports',
+                isHoliday: false,
+                rappelHeading: 'Petit rappel',
+                rappelHtml: `
+                    <p class="font-bold text-slate-700">On utilise <span class="text-pine-800">faire du / de la / de l'</span> + activités physiques.</p>
+                `,
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 phrases</strong> dans ton cahier avec différents sports :</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        ${['natation', 'ski', 'vélo', 'danse', 'équitation', 'gymnastique', 'judo', 'patinage']
+                            .map(s => `<span class="bg-white border border-emerald-300 text-pine-900 font-bold px-3 py-1 rounded-full text-sm shadow-sm">${s}</span>`).join('')}
+                    </div>
+                `
+            },
+            {
+                id: '31-dec',
+                shortDate: '31 Déc',
+                fullDate: '31 Décembre',
+                icon: '🎸',
+                title: 'JOUER + instruments de musique',
+                isHoliday: false,
+                rappelHeading: 'Petit rappel',
+                rappelHtml: `
+                    <p class="font-bold text-slate-700">On utilise <span class="text-berry-600">jouer du / de la / de l'</span> + instrument de musique.</p>
+                `,
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 phrases</strong> dans ton cahier avec des instruments :</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        ${['piano', 'guitare', 'violon', 'flûte', 'batterie', 'trompette', 'harpe', 'clarinette']
+                            .map(i => `<span class="bg-white border border-emerald-300 text-pine-900 font-bold px-3 py-1 rounded-full text-sm shadow-sm">${i}</span>`).join('')}
+                    </div>
+                    <p class="text-sm font-bold text-pine-800 mt-3">🎶 Bonus : écoute la chanson <strong>« Mon beau sapin »</strong> !</p>
+                `
+            },
+            {
+                id: '1-jan',
+                shortDate: '1 Jan',
+                fullDate: '1er Janvier',
+                icon: '🎆',
+                title: 'Bonne Année !',
+                isHoliday: true,
+                rappelHeading: 'Curiosité en français',
+                rappelHtml: `
+                    <p class="italic font-semibold text-slate-700">« En France, on se souhaite <strong>« Bonne année et bonne santé ! »</strong> et on mange souvent de bons plats en famille. »</p>
+                `,
+                taskHeading: 'Zéro devoir ! 🎁',
+                taskHtml: `
+                    <p class="text-lg font-bold text-berry-600 text-center py-2">🎆 Bonne Année ! 🎉</p>
+                    <p class="text-center text-slate-700 font-semibold">Écoute une chanson française joyeuse de ton choix !</p>
+                `
+            },
+            {
+                id: '2-jan',
+                shortDate: '2 Jan',
+                fullDate: '2 Janvier',
+                icon: '🐾',
+                title: 'Les animaux domestiques',
+                isHoliday: false,
+                rappelHeading: null,
+                rappelHtml: '',
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 phrases</strong> dans ton cahier pour parler d'animaux domestiques :</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        ${['chat', 'chien', 'lapin', 'hamster', 'poisson rouge', 'oiseau', 'tortue', "cochon d'Inde"]
+                            .map(a => `<span class="bg-white border border-emerald-300 text-pine-900 font-bold px-3 py-1 rounded-full text-sm shadow-sm">${a}</span>`).join('')}
+                    </div>
+                    <p class="text-sm text-slate-600 italic mt-2">Indique leur couleur, leur taille et ce qu'ils aiment manger.</p>
+                `
+            },
+            {
+                id: '3-jan',
+                shortDate: '3 Jan',
+                fullDate: '3 Janvier',
+                icon: '🧑',
+                title: "L'aspect physique et le caractère",
+                isHoliday: false,
+                rappelHeading: null,
+                rappelHtml: '',
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Écris <strong>8 phrases</strong> dans ton cahier pour décrire une personne :</p>
+                    <ul class="list-disc list-inside space-y-1 text-sm sm:text-base mt-1">
+                        <li>La taille, les cheveux et les yeux</li>
+                        <li><strong>3 adjectifs de caractère</strong> (ex. <em>sympa, drôle, timide, généreux / généreuse</em>)</li>
+                    </ul>
+                `
+            },
+            {
+                id: '4-jan',
+                shortDate: '4 Jan',
+                fullDate: '4 Janvier',
+                icon: '🍽️',
+                title: 'Un plat typique des vacances',
+                isHoliday: false,
+                rappelHeading: null,
+                rappelHtml: '',
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Choisis un plat typique que tu as mangé pendant les vacances de Noël. Écris un petit texte de <strong>6 à 8 phrases</strong> dans ton cahier :</p>
+                    <ul class="list-disc list-inside space-y-1 text-sm sm:text-base mt-1">
+                        <li>Comment s'appelle le plat</li>
+                        <li>Les ingrédients principaux</li>
+                        <li>Si c'est sucré ou salé</li>
+                        <li>Si tu l'as aimé !</li>
+                    </ul>
+                `
+            },
+            {
+                id: '5-jan',
+                shortDate: '5 Jan',
+                fullDate: '5 Janvier',
+                icon: '💛',
+                title: 'Un membre de ma famille ou un(e) ami(e)',
+                isHoliday: false,
+                rappelHeading: null,
+                rappelHtml: '',
+                taskHeading: 'Écris dans ton cahier !',
+                taskHtml: `
+                    <p>Décris un membre de ta famille ou un(e) ami(e) que tu as vu(e) pendant les vacances. Écris <strong>8 phrases</strong> dans ton cahier :</p>
+                    <ul class="list-disc list-inside space-y-1 text-sm sm:text-base mt-1">
+                        <li>Son nom et son âge</li>
+                        <li>Son aspect physique</li>
+                        <li>Son caractère</li>
+                        <li>Ce que vous avez fait ensemble</li>
+                    </ul>
+                `
+            },
+            {
+                id: '6-jan',
+                shortDate: '6 Jan',
+                fullDate: '6 Janvier',
+                icon: '👑',
+                title: 'Joyeuse Épiphanie !',
+                isHoliday: true,
+                rappelHeading: 'Curiosité en français',
+                rappelHtml: `
+                    <p class="italic font-semibold text-slate-700">« En France, le 6 janvier on mange la <strong>Galette des Rois</strong> ! À l'intérieur, il y a une petite fève : celui qui la trouve devient le roi ou la reine du jour et porte une couronne en papier. »</p>
+                `,
+                taskHeading: 'Zéro devoir ! 🎁',
+                taskHtml: `
+                    <p class="text-lg font-bold text-pine-800 text-center py-2">👑 Joyeuse Épiphanie et bonne rentrée ! 🏆</p>
+                `
+            }
+        ];
+
+        const STORAGE_KEY = 'calendrier_noel_2eme_a1_completed_v1';
+        let completedDays = [];
+        let activeDayId = null;
+
+        // DOM Elements
+        const gridEl = document.getElementById('calendar-grid');
+        const progressTextEl = document.getElementById('progress-text');
+        const progressPercentEl = document.getElementById('progress-percent');
+        const progressBarEl = document.getElementById('progress-bar');
+
+        const missionModal = document.getElementById('mission-modal');
+        const modalHeader = document.getElementById('modal-header');
+        const modalDateBadge = document.getElementById('modal-date-badge');
+        const modalHolidayBadge = document.getElementById('modal-holiday-badge');
+        const modalIcon = document.getElementById('modal-icon');
+        const modalTitleText = document.getElementById('modal-title-text');
+        const modalRappelBox = document.getElementById('modal-rappel-box');
+        const modalRappelHeading = document.getElementById('modal-rappel-heading');
+        const modalRappelContent = document.getElementById('modal-rappel-content');
+        const modalTaskHeading = document.getElementById('modal-task-heading');
+        const modalTaskContent = document.getElementById('modal-task-content');
+        const modalToggleDoneBtn = document.getElementById('modal-toggle-done-btn');
+        const toggleDoneIcon = document.getElementById('toggle-done-icon');
+        const toggleDoneText = document.getElementById('toggle-done-text');
+
+        const resetBtn = document.getElementById('reset-btn');
+        const resetModal = document.getElementById('reset-modal');
+        const cancelResetBtn = document.getElementById('cancel-reset-btn');
+        const confirmResetBtn = document.getElementById('confirm-reset-btn');
+
+        // Load saved progress from localStorage
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                completedDays = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(completedDays)) completedDays = [];
+            } catch (e) {
+                completedDays = [];
+            }
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(completedDays));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+        }
+
+        // Update progress bar & counters
+        function updateProgressUI() {
+            const count = completedDays.length;
+            const total = calendarDays.length;
+            const pct = Math.round((count / total) * 100);
+            progressTextEl.textContent = `${count} / ${total} ${count <= 1 ? 'case ouverte' : 'cases ouvertes'}`;
+            progressPercentEl.textContent = `${pct}%`;
+            progressBarEl.style.width = `${pct}%`;
+        }
+
+        // Render the 15-day grid
+        function renderCalendar() {
+            gridEl.innerHTML = '';
+
+            calendarDays.forEach((day, index) => {
+                const isDone = completedDays.includes(day.id);
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.setAttribute('aria-label', `${day.fullDate} : ${day.title}`);
+
+                // Visual differentiation for holiday vs regular vs completed
+                let baseColors = '';
+                if (isDone) {
+                    baseColors = 'bg-gradient-to-br from-emerald-600 to-pine-800 border-emerald-300 text-white';
+                } else if (day.isHoliday) {
+                    baseColors = 'bg-gradient-to-br from-amber-400 via-yellow-400 to-amber-500 border-white text-pine-900';
+                } else {
+                    baseColors = 'bg-gradient-to-br from-berry-500 to-berry-700 ribbon-bg border-gold-300/80 text-white';
+                }
+
+                card.className = `gift-card relative flex flex-col items-center justify-between text-center rounded-2xl border-2 p-4 sm:p-5 min-h-[155px] sm:min-h-[175px] shadow-xl cursor-pointer focus:outline-none focus:ring-4 focus:ring-gold-300 ${baseColors}`;
+
+                // Top-right badge (done checkmark or holiday star)
+                let topBadgeHtml = '';
+                if (isDone) {
+                    topBadgeHtml = `<span class="absolute top-2.5 right-2.5 bg-white text-emerald-700 text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shadow-md" title="Terminé">✓</span>`;
+                } else if (day.isHoliday) {
+                    topBadgeHtml = `<span class="absolute top-2 right-2 bg-berry-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow uppercase tracking-wide">Zéro devoir ! 🎁</span>`;
+                } else {
+                    topBadgeHtml = `<span class="absolute top-2.5 right-2.5 bg-white/20 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">#${index + 1}</span>`;
+                }
+
+                const subTextClass = day.isHoliday && !isDone ? 'text-pine-900/85' : 'text-white/90';
+
+                card.innerHTML = `
+                    ${topBadgeHtml}
+                    <div class="w-full text-left font-display font-bold text-lg sm:text-xl leading-none mt-1">
+                        ${day.shortDate}
+                    </div>
+                    <div class="text-3xl sm:text-4xl my-2 drop-shadow-sm">
+                        ${day.icon}
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold leading-tight ${subTextClass} line-clamp-2">
+                        ${isDone ? '✅ Mission terminée' : day.title}
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openDayModal(day.id));
+                gridEl.appendChild(card);
+            });
+
+            updateProgressUI();
+        }
+
+        // Open a specific day's mission modal
+        function openDayModal(dayId) {
+            const day = calendarDays.find(d => d.id === dayId);
+            if (!day) return;
+            activeDayId = dayId;
+
+            // Mark as opened/completed automatically on first click? Keep a manual toggle AND mark opened
+            if (!completedDays.includes(dayId)) {
+                completedDays.push(dayId);
+                saveProgress();
+                renderCalendar();
+            }
+
+            // Style header according to holiday status
+            if (day.isHoliday) {
+                modalHeader.className = 'relative p-6 sm:p-7 text-pine-900 rounded-t-2xl bg-gradient-to-br from-amber-300 via-yellow-300 to-amber-400';
+                modalDateBadge.className = 'inline-block bg-white/60 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider text-pine-900';
+                modalHolidayBadge.classList.remove('hidden');
+            } else {
+                modalHeader.className = 'relative p-6 sm:p-7 text-white rounded-t-2xl bg-gradient-to-br from-berry-600 to-berry-700';
+                modalDateBadge.className = 'inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white';
+                modalHolidayBadge.classList.add('hidden');
+            }
+
+            modalDateBadge.textContent = day.fullDate;
+            modalIcon.textContent = day.icon;
+            modalTitleText.textContent = day.title;
+
+            // Optional Rappel / Curiosité box
+            if (day.rappelHeading) {
+                modalRappelBox.classList.remove('hidden');
+                modalRappelHeading.innerHTML = `<span>💡</span><span>${day.rappelHeading}</span>`;
+                modalRappelContent.innerHTML = day.rappelHtml;
+            } else {
+                modalRappelBox.classList.add('hidden');
+            }
+
+            // Task box
+            modalTaskHeading.innerHTML = `<span>${day.isHoliday ? '🎉' : '📓'}</span><span>${day.taskHeading}</span>`;
+            modalTaskContent.innerHTML = day.taskHtml;
+
+            updateModalDoneButton();
+
+            missionModal.classList.remove('hidden');
+            missionModal.classList.add('flex');
+        }
+
+        function updateModalDoneButton() {
+            const isDone = completedDays.includes(activeDayId);
+            if (isDone) {
+                toggleDoneIcon.textContent = '✅';
+                toggleDoneText.textContent = 'Terminé ! (cliquer pour annuler)';
+                modalToggleDoneBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-base shadow-md transition-all cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white';
+            } else {
+                toggleDoneIcon.textContent = '☑️';
+                toggleDoneText.textContent = 'Marquer comme terminé';
+                modalToggleDoneBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-base shadow-md transition-all cursor-pointer bg-pine-800 hover:bg-pine-900 text-white';
+            }
+        }
+
+        function closeDayModal() {
+            missionModal.classList.add('hidden');
+            missionModal.classList.remove('flex');
+            activeDayId = null;
+        }
+
+        // Event Listeners
+        modalToggleDoneBtn.addEventListener('click', () => {
+            if (!activeDayId) return;
+            const idx = completedDays.indexOf(activeDayId);
+            if (idx === -1) {
+                completedDays.push(activeDayId);
+            } else {
+                completedDays.splice(idx, 1);
+            }
+            saveProgress();
+            renderCalendar();
+            updateModalDoneButton();
+        });
+
+        document.getElementById('modal-close-btn').addEventListener('click', closeDayModal);
+        document.getElementById('modal-secondary-close').addEventListener('click', closeDayModal);
+        missionModal.addEventListener('click', (e) => {
+            if (e.target === missionModal) closeDayModal();
+        });
+
+        // Reset modal events
+        resetBtn.addEventListener('click', () => {
+            resetModal.classList.remove('hidden');
+            resetModal.classList.add('flex');
+        });
+        cancelResetBtn.addEventListener('click', () => {
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        });
+        confirmResetBtn.addEventListener('click', () => {
+            completedDays = [];
+            saveProgress();
+            renderCalendar();
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        });
+        resetModal.addEventListener('click', (e) => {
+            if (e.target === resetModal) {
+                resetModal.classList.add('hidden');
+                resetModal.classList.remove('flex');
+            }
+        });
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDayModal();
+                resetModal.classList.add('hidden');
+                resetModal.classList.remove('flex');
+            }
+        });
+
+        // Generate soft falling snow
+        function initSnow() {
+            const container = document.getElementById('snow-container');
+            const flakes = ['❄', '❅', '•'];
+            const count = 36;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'snowflake';
+                el.textContent = flakes[i % flakes.length];
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.fontSize = `${10 + Math.random() * 14}px`;
+                el.style.animationDuration = `${8 + Math.random() * 12}s`;
+                el.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(el);
+            }
+        }
+
+        // Initialize app
+        loadProgress();
+        renderCalendar();
+        initSnow();
+    </script>
+</body>
+</html>
